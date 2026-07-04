@@ -106,19 +106,14 @@ const AgendarVisita = () => {
     document.head.appendChild(fbScript);
 
     // Inject Google Ads Tracking Script
-    const gAdsScriptSrc = document.createElement("script");
-    gAdsScriptSrc.id = "gads-script-src-lp";
-    gAdsScriptSrc.async = true;
-    gAdsScriptSrc.src = "https://www.googletagmanager.com/gtag/js?id=AW-18144522110";
-    document.head.appendChild(gAdsScriptSrc);
-
+    // Google Ads AW-1015515093 já está carregado globalmente via index.html.
+    // Adicionamos apenas o config adicional para garantir que este ID esteja ativo.
     const gAdsScriptInline = document.createElement("script");
     gAdsScriptInline.id = "gads-script-inline-lp";
     gAdsScriptInline.innerHTML = `
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'AW-18144522110');
+      gtag('config', 'AW-1015515093');
     `;
     document.head.appendChild(gAdsScriptInline);
 
@@ -156,7 +151,6 @@ const AgendarVisita = () => {
       }
 
       document.getElementById("meta-pixel-script-lp")?.remove();
-      document.getElementById("gads-script-src-lp")?.remove();
       document.getElementById("gads-script-inline-lp")?.remove();
     };
   }, []);
@@ -209,7 +203,8 @@ const AgendarVisita = () => {
       window.fbq("track", "Lead");
     }
     if (typeof window.gtag === "function") {
-      window.gtag("event", "conversion", { "send_to": "AW-18144522110" });
+      // Dispara evento de conversão "Reservar horário" do Google Ads
+      window.gtag("event", "conversion", { "send_to": "AW-1015515093/hi7ICJr3yskcENWPnuQD" });
     }
 
     // Preparar e enviar os dados para o WhatsApp
