@@ -143,7 +143,7 @@ const Footer = () => {
       {/* SEO: Endereço e contato em texto puro para indexação */}
       <div className="container mx-auto px-4 pb-8">
         <address className="not-italic text-center text-primary-foreground/40 font-body text-xs leading-relaxed">
-          <strong className="text-primary-foreground/60">Residencial Coração de Jesus</strong> — Rua Pio XI, 371 — Alto da Lapa, São Paulo – SP — CEP 05060-000<br />
+          <strong className="text-primary-foreground/60">Residencial Coração de Jesus</strong> — Rua Dr. José Elias, 83 — Alto da Lapa (CEP 05083-030) e Rua Mercedes, 347 — Lapa, São Paulo – SP<br />
           Telefone: (11) 2371-1282 | WhatsApp: (11) 98170-7972 | E-mail: contato@casaderepousocoracaojesus.com.br<br />
           Atendimento: Segunda a Sábado, 8h às 18h — Casa de repouso para senhoras idosas na Lapa e Alto da Lapa, Zona Oeste de SP
         </address>

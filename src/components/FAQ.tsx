@@ -8,7 +8,7 @@ const faqs = [
   },
   {
     q: "Qual o endereço da Casa de Repouso Coração de Jesus?",
-    a: "Estamos na Rua Pio XI, 371 – Alto da Lapa, São Paulo – SP. Atendemos famílias da Lapa, Perdizes, Pinheiros, Butantã e toda a Zona Oeste de SP.",
+    a: "Temos duas unidades na Zona Oeste de SP: na Lapa (Rua Mercedes, 347) e no Alto da Lapa (Rua Dr. José Elias, 83). Atendemos famílias da Lapa, Perdizes, Pinheiros, Butantã e toda a Zona Oeste de SP.",
   },
   {
     q: "Como agendar uma visita?",

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { trackFormConversion } from "@/lib/gtag";
 import { 
   Home, 
   Leaf, 
@@ -105,15 +106,14 @@ const AgendarVisita = () => {
     `;
     document.head.appendChild(fbScript);
 
-    // Inject Google Ads Tracking Script
-    // Google Ads AW-1015515093 já está carregado globalmente via index.html.
+    // Google Ads AW-18607622216 já está carregado globalmente via index.html.
     // Adicionamos apenas o config adicional para garantir que este ID esteja ativo.
     const gAdsScriptInline = document.createElement("script");
     gAdsScriptInline.id = "gads-script-inline-lp";
     gAdsScriptInline.innerHTML = `
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('config', 'AW-1015515093');
+      gtag('config', 'AW-18607622216');
     `;
     document.head.appendChild(gAdsScriptInline);
 
@@ -202,10 +202,8 @@ const AgendarVisita = () => {
     if (typeof window.fbq === "function") {
       window.fbq("track", "Lead");
     }
-    if (typeof window.gtag === "function") {
-      // Dispara evento de conversão "Reservar horário" do Google Ads
-      window.gtag("event", "conversion", { "send_to": "AW-1015515093/hi7ICJr3yskcENWPnuQD" });
-    }
+    // Dispara evento de conversão "Agendamento de Visita - Formulário" do Google Ads
+    trackFormConversion();
 
     // Preparar e enviar os dados para o WhatsApp
     const messageText = `Olá! Gostaria de agendar uma visita.
@@ -354,7 +352,11 @@ ${mensagem.trim() ? `• Dúvida/Mensagem: ${mensagem}` : ""}`;
 
           <div className="grid lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {/* Lapa */}
-            <div className="bg-card rounded-2xl overflow-hidden shadow-sm border border-border">
+            <div className="bg-card rounded-2xl overflow-hidden shadow-md border-2 border-primary/30 relative">
+              <div className="absolute top-4 right-4 z-10 flex items-center gap-1.5 bg-gradient-wine text-primary-foreground px-3 py-1.5 rounded-full text-xs font-semibold font-body">
+                <Star className="w-3.5 h-3.5" />
+                5 vagas disponíveis
+              </div>
               <img src={lapaFachada} alt="Fachada da Unidade Lapa" className="w-full h-56 object-cover" />
               <div className="p-6">
                 <h3 className="text-2xl font-display font-bold text-foreground mb-2">Unidade Lapa</h3>
@@ -378,7 +380,7 @@ ${mensagem.trim() ? `• Dúvida/Mensagem: ${mensagem}` : ""}`;
                   Rua Dr. José Elias, 83 — Alto da Lapa, São Paulo - SP
                 </div>
                 <p className="text-muted-foreground font-body leading-relaxed text-sm">
-                  Instalações modernas em bairro nobre, decoração acolhedora e tecnologia voltada para o bem-estar, acessibilidade e segurança de nossas residentes.
+                  Instalações modernas em bairro nobre, decoração acolhedora e tecnologia voltada para o bem-estar, acessibilidade e segurança de nossas residentes. <span className="text-foreground/80 font-medium">(Sem vagas disponíveis no momento.)</span>
                 </p>
               </div>
             </div>

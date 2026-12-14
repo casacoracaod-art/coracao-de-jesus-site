@@ -15,7 +15,11 @@ const Unidades = () => {
 
         <div className="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {/* Lapa */}
-          <div className="bg-card rounded-2xl overflow-hidden shadow-sm border border-border">
+          <div className="bg-card rounded-2xl overflow-hidden shadow-md border-2 border-primary/30 relative">
+            <div className="absolute top-4 right-4 z-10 flex items-center gap-1.5 bg-gradient-wine text-primary-foreground px-3 py-1.5 rounded-full text-xs font-semibold font-body">
+              <Star className="w-3.5 h-3.5" />
+              5 vagas disponíveis
+            </div>
             <img src={lapaFachada} alt="Fachada do Residencial Coração de Jesus Unidade Lapa Zona Oeste São Paulo" className="w-full h-56 object-cover" loading="lazy" />
             <div className="p-6">
               <h3 className="text-2xl font-display font-bold text-foreground mb-2">Unidade Lapa</h3>
@@ -30,11 +34,7 @@ const Unidades = () => {
           </div>
 
           {/* Alto da Lapa */}
-          <div className="bg-card rounded-2xl overflow-hidden shadow-md border-2 border-primary/30 relative">
-            <div className="absolute top-4 right-4 z-10 flex items-center gap-1.5 bg-gradient-wine text-primary-foreground px-3 py-1.5 rounded-full text-xs font-semibold font-body">
-              <Star className="w-3.5 h-3.5" />
-              Destaque
-            </div>
+          <div className="bg-card rounded-2xl overflow-hidden shadow-sm border border-border">
             <img src={altoLapaFachada} alt="Fachada do Residencial Coração de Jesus no Alto da Lapa Zona Oeste São Paulo" className="w-full h-56 object-cover" loading="lazy" />
             <div className="p-6">
               <h3 className="text-2xl font-display font-bold text-foreground mb-2">Unidade Alto da Lapa</h3>
@@ -43,7 +43,7 @@ const Unidades = () => {
                 Rua Dr. José Elias, 83 — Alto da Lapa, São Paulo
               </div>
               <p className="text-muted-foreground font-body leading-relaxed">
-                Nossa nova unidade em bairro nobre, com instalações modernas, decoração acolhedora e tecnologia voltada para o bem-estar e segurança imediata.
+                Nossa unidade em bairro nobre, com instalações modernas, decoração acolhedora e tecnologia voltada para o bem-estar e segurança imediata. <span className="text-foreground/80 font-medium">(Sem vagas disponíveis no momento.)</span>
               </p>
             </div>
           </div>
